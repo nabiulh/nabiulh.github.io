@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
   <title>Nabiul Hasan (নাবিউল হাসান) — Full Stack Developer & Educator</title>
   <meta name="description" content="Official portfolio of Nabiul Hasan — Full Stack Developer, Educator & Creator of Boighor Digital Library. Showcasing projects, skills, and qualifications.">
   <meta name="keywords" content="Nabiul Hasan, Full Stack Developer, Educator, Boighor, nabiulh, Web Development, Open Source">
@@ -60,6 +60,8 @@
 
     html {
       scroll-behavior: smooth;
+      width: 100%;
+      overflow-x: hidden;
     }
 
     body {
@@ -68,6 +70,9 @@
       color: var(--text-light);
       line-height: 1.6;
       overflow-x: hidden;
+      width: 100%;
+      min-height: 100vh;
+      position: relative;
     }
 
     .container {
@@ -142,13 +147,21 @@
 
     /* Hero Section */
     .hero {
+      position: relative;
+      z-index: 1;
+      padding: 5rem 0;
+      min-height: auto;
+      width: 100%;
+    }
+
+    .hero-wrapper {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 4rem;
       align-items: center;
-      padding: 5rem 0;
-      min-height: 100vh;
-      position: relative;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
     }
 
     .hero::before {
@@ -849,6 +862,12 @@
         gap: 2rem;
       }
 
+      .hero-wrapper {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 0 15px;
+      }
+
       .hero::before {
         width: 300px;
         height: 300px;
@@ -1113,8 +1132,21 @@
         padding: 0 12px;
       }
 
+      .container[style*="grid-template-columns"] {
+        display: block !important;
+        grid-template-columns: unset !important;
+      }
+
       .nav-logo {
         font-size: 1.3rem;
+      }
+
+      .hero-content {
+        width: 100%;
+      }
+
+      .hero-image {
+        width: 100%;
       }
 
       .hero-content h1 {
@@ -1206,7 +1238,7 @@
   <main>
     <!-- Hero Section -->
     <section class="hero">
-      <div class="container" style="grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+      <div class="hero-wrapper">
         <div class="hero-content">
           <h1>
             <span class="gradient-text-1">NABIUL</span><br>
