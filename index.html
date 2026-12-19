@@ -735,43 +735,453 @@
       color: var(--color-3);
     }
 
-    /* Responsive */
+    /* Mobile Menu */
+    .mobile-menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-light);
+      font-size: 1.5rem;
+      cursor: pointer;
+      z-index: 101;
+    }
+
+    .nav-links.mobile-active {
+      display: flex !important;
+    }
+
+    /* Responsive - Tablet (768px - 1024px) */
+    @media (max-width: 1024px) {
+      .hero::before {
+        width: 400px;
+        height: 400px;
+        right: -15%;
+      }
+
+      .hero::after {
+        width: 350px;
+        height: 350px;
+        left: -5%;
+      }
+
+      .avatar-wrapper {
+        width: 300px;
+        height: 300px;
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      }
+    }
+
+    /* Responsive - Mobile (768px and below) */
     @media (max-width: 768px) {
-      .hero {
-        grid-template-columns: 1fr;
-        min-height: auto;
-        padding: 2rem 0;
+      :root {
+        --color-1: #FF006E;
+        --color-2: #FB5607;
+        --color-3: #FFBE0B;
+        --color-4: #8338EC;
+        --color-5: #3A86FF;
+        --color-6: #06FFA5;
       }
 
-      .hero-content h1 {
-        font-size: 2.5rem;
+      body {
+        font-size: 14px;
       }
 
-      .hero-content .subtitle {
-        font-size: 1.2rem;
+      .container {
+        padding: 0 15px;
+      }
+
+      /* Navigation Mobile */
+      nav {
+        padding: 1rem 0;
+      }
+
+      .nav-logo {
+        font-size: 1.5rem;
+        letter-spacing: 1px;
+      }
+
+      .mobile-menu-toggle {
+        display: block;
       }
 
       .nav-links {
+        position: fixed;
+        top: 60px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        flex-direction: column;
+        gap: 0;
+        background: rgba(10, 14, 39, 0.98);
+        backdrop-filter: blur(20px);
+        display: none !important;
+        list-style: none;
+        justify-content: flex-start;
+        padding: 2rem;
+        border-top: 3px solid var(--color-1);
+        overflow-y: auto;
+      }
+
+      .nav-links li {
+        margin-bottom: 1.5rem;
+      }
+
+      .nav-links a {
+        font-size: 1.3rem;
+        letter-spacing: 1px;
+        display: block;
+        padding: 0.8rem 0;
+      }
+
+      .nav-links a::after {
+        height: 2px;
+        bottom: 0;
+      }
+
+      /* Hero Section */
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding: 2.5rem 0;
+        gap: 2rem;
+      }
+
+      .hero::before {
+        width: 300px;
+        height: 300px;
+        top: -40%;
+        right: -15%;
+        opacity: 0.5;
+      }
+
+      .hero::after {
+        width: 250px;
+        height: 250px;
+        bottom: -20%;
+        left: -10%;
+        opacity: 0.5;
+      }
+
+      .hero-content h1 {
+        font-size: 2.2rem;
+        line-height: 1.1;
+        text-shadow: 0 5px 15px rgba(255, 0, 110, 0.3);
+      }
+
+      .hero-content .subtitle {
+        font-size: 1rem;
+        letter-spacing: 0.5px;
+        margin-bottom: 1rem;
+      }
+
+      .hero-content .description {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+      }
+
+      .cta-buttons {
+        gap: 0.8rem;
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .btn {
+        width: 100%;
+        padding: 0.95rem 1.5rem;
+        font-size: 0.95rem;
+        border-radius: 12px;
+        justify-content: center;
+      }
+
+      .btn:active {
+        transform: scale(0.98);
+      }
+
+      .avatar-wrapper {
+        width: 200px;
+        height: 200px;
+        margin: 0 auto;
+      }
+
+      .avatar-bg {
+        padding: 3px;
+      }
+
+      .avatar-bg::after {
+        inset: 3px;
+      }
+
+      /* Sections */
+      section {
+        margin: 3rem 0;
+      }
+
+      section h2 {
+        font-size: 1.8rem;
+        margin-bottom: 2rem;
+        letter-spacing: 1px;
+      }
+
+      section h2::after {
+        width: 80px;
+        height: 4px;
+      }
+
+      /* About Section */
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .about-card {
+        padding: 1.5rem;
+        border-radius: 15px;
+        border: 2px solid;
+      }
+
+      .about-card h3 {
+        font-size: 1.2rem;
+        margin-bottom: 0.8rem;
+        letter-spacing: 0.5px;
+      }
+
+      .about-card p {
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+
+      .about-card:hover {
+        transform: translateY(-8px);
+      }
+
+      /* Skills Section */
+      .skills-grid {
+        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
         gap: 1rem;
+      }
+
+      .skill-card {
+        padding: 1rem;
+        border-radius: 12px;
+        border: 2px solid var(--color-3);
+      }
+
+      .skill-card:hover {
+        transform: scale(1.05) rotate(1deg);
+      }
+
+      .skill-name {
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+        letter-spacing: 0.3px;
+      }
+
+      /* Projects Section */
+      .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .project-card {
+        border-radius: 15px;
+        border: 2px solid;
+      }
+
+      .project-header {
+        height: 150px;
+        font-size: 2.5rem;
+      }
+
+      .project-content {
+        padding: 1.5rem;
+      }
+
+      .project-title {
+        font-size: 1.2rem;
+        margin-bottom: 0.8rem;
+        letter-spacing: 0.5px;
+      }
+
+      .project-description {
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+        line-height: 1.5;
+      }
+
+      .project-tags {
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .project-tag {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.75rem;
+        letter-spacing: 0.3px;
+      }
+
+      .project-link {
+        font-size: 0.95rem;
+        letter-spacing: 0.5px;
+      }
+
+      .project-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+      }
+
+      /* Qualifications Section */
+      .quals-grid {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+      }
+
+      .qual-card {
+        padding: 1.2rem;
+        border-radius: 12px;
+        border: 2px solid;
+        border-left: 4px solid;
+      }
+
+      .qual-card:hover {
+        transform: translateX(5px) scale(1.02);
+      }
+
+      .qual-category {
+        font-size: 0.75rem;
+        letter-spacing: 1px;
+        margin-bottom: 0.5rem;
+      }
+
+      .qual-title {
+        font-size: 1rem;
+        margin-bottom: 0.4rem;
+      }
+
+      .qual-desc {
+        font-size: 0.85rem;
+      }
+
+      /* Contact Section */
+      .contact-section {
+        border-radius: 20px;
+        padding: 2rem 1.5rem;
+        margin-bottom: 2rem;
+      }
+
+      .contact-section h3 {
+        font-size: 1.5rem;
+        margin-bottom: 0.8rem;
+        letter-spacing: 1px;
+      }
+
+      .contact-section p {
+        font-size: 0.95rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .contact-links {
+        gap: 0.8rem;
+      }
+
+      .contact-link {
+        padding: 0.8rem 1.2rem;
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+        flex: 1 1 auto;
+        min-width: 100px;
+        justify-content: center;
+      }
+
+      .contact-link:active {
+        transform: scale(0.95);
+      }
+
+      /* Footer */
+      footer {
+        padding: 2rem 0;
+        font-size: 0.9rem;
+      }
+    }
+
+    /* Extra Small Mobile (480px and below) */
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 12px;
+      }
+
+      .nav-logo {
+        font-size: 1.3rem;
+      }
+
+      .hero-content h1 {
+        font-size: 1.8rem;
+      }
+
+      .hero-content .subtitle {
+        font-size: 0.95rem;
+      }
+
+      .hero-content .description {
         font-size: 0.9rem;
       }
 
       .avatar-wrapper {
-        width: 250px;
-        height: 250px;
+        width: 160px;
+        height: 160px;
       }
 
       section h2 {
-        font-size: 2.2rem;
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .about-card h3 {
+        font-size: 1rem;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.8rem;
+      }
+
+      .skill-card {
+        padding: 0.8rem;
+      }
+
+      .skill-name {
+        font-size: 0.8rem;
+      }
+
+      .project-header {
+        height: 120px;
+        font-size: 2rem;
+      }
+
+      .project-title {
+        font-size: 1rem;
+      }
+
+      .project-description {
+        font-size: 0.85rem;
+      }
+
+      .contact-link {
+        padding: 0.7rem 1rem;
+        font-size: 0.8rem;
+        min-width: 80px;
       }
 
       .cta-buttons {
-        flex-direction: column;
+        gap: 0.6rem;
       }
 
       .btn {
-        justify-content: center;
-        padding: 1rem 2rem;
+        padding: 0.85rem 1.2rem;
+        font-size: 0.9rem;
       }
     }
   </style>
@@ -782,7 +1192,8 @@
     <div class="container">
       <div class="nav-content">
         <div class="nav-logo">NH</div>
-        <ul class="nav-links">
+        <button class="mobile-menu-toggle" id="menuToggle">☰</button>
+        <ul class="nav-links" id="navLinks">
           <li><a href="#about">About</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#projects">Projects</a></li>
@@ -964,6 +1375,23 @@
   </footer>
 
   <script>
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('mobile-active');
+      menuToggle.textContent = navLinks.classList.contains('mobile-active') ? '✕' : '☰';
+    });
+
+    // Close mobile menu when clicking on a link
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('mobile-active');
+        menuToggle.textContent = '☰';
+      });
+    });
+
     // Smooth scroll for navigation
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function (e) {
